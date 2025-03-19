@@ -1,0 +1,143 @@
+"use client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import HeaderApp from "@/src/components/header";
+import { ImageUp, QrCode } from "lucide-react";
+import React, { useRef } from "react";
+import { userInfo } from "./data";
+import ButtonSetting from "./components/ButtonSetting";
+import clsx from "clsx";
+import { Setting1, Setting2, Setting3, Setting4 } from "./dataSeting";
+import useInView from "@/src/hooks/useInView";
+import DrawerQRcode from "./components/DrawerQRcode";
+
+const SettingPage = () => {
+  const ref1 = useRef<HTMLDivElement>(null);
+  const isView = useInView(ref1);
+  const [openQR, setOpenQR] = React.useState(false);
+  return (
+    <>
+      <div className="absolute top-0 left-0 right-0 h-20 ">
+        <HeaderApp
+          bntLeft={
+            <Button onClick={() => setOpenQR(true)}>
+              <QrCode />
+            </Button>
+          }
+          bntRight={<Button>Edit</Button>}
+          title={!isView ? userInfo.firstName + " " + userInfo.lastName : ""}
+        />
+      </div>
+      <div className="bg-[#f4f4f4]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
+        <div
+          ref={ref1}
+          className="grid place-content-center place-items-center"
+        >
+          <Avatar className="size-28">
+            <AvatarImage src={userInfo.avatar} />
+            <AvatarFallback className="bg-white uppercase text-primary-foreground">
+              {userInfo.firstName.slice(0, 1) + userInfo.lastName.slice(0, 1)}
+            </AvatarFallback>
+          </Avatar>
+          <h3>{userInfo.firstName + " " + userInfo.lastName}</h3>
+          <p className="flex items-center font-thin  text-xs gap-2">
+            <span>{userInfo.phone}</span>
+            <span>@{userInfo.username}</span>
+          </p>
+        </div>
+        <div className="px-3 mt-7">
+          <Button className="bg-white w-full justify-baseline h-12">
+            <span className="p-2 ">
+              <ImageUp />
+            </span>
+            <span>Change Profile Photo</span>
+          </Button>
+
+          <ButtonSetting
+            classNameBnt="mb-4"
+            classNameIcon="bg-red-400 "
+            IconLeft={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="white"
+                className="size-7"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            }
+            title="Account"
+            IconRight
+          />
+          <div className="mb-4">
+            {Setting1.map((item, index) => (
+              <ButtonSetting
+                key={index}
+                classNameBnt={clsx(
+                  "mt-0 rounded-none border-b",
+                  index === 0 && "rounded-t-md",
+                  index === Setting1.length - 1 && "rounded-b-md"
+                )}
+                IconLeft={item.IconLeft}
+                title={item.title}
+                classNameIcon={`bg-white ${item.bg} text-white`}
+              />
+            ))}
+          </div>
+          <div className="mb-4">
+            {Setting2.map((item, index) => (
+              <ButtonSetting
+                key={index}
+                classNameBnt={clsx(
+                  "mt-0 rounded-none border-b",
+                  index === 0 && "rounded-t-md",
+                  index === Setting2.length - 1 && "rounded-b-md"
+                )}
+                IconLeft={item.IconLeft}
+                title={item.title}
+                classNameIcon={`bg-white ${item.bg} text-white`}
+              />
+            ))}
+          </div>
+          <div className="mb-4">
+            {Setting3.map((item, index) => (
+              <ButtonSetting
+                key={index}
+                classNameBnt={clsx(
+                  "mt-0 rounded-none border-b",
+                  index === 0 && "rounded-t-md",
+                  index === Setting3.length - 1 && "rounded-b-md"
+                )}
+                IconLeft={item.IconLeft}
+                title={item.title}
+                classNameIcon={`bg-white ${item.bg} text-white`}
+              />
+            ))}
+          </div>
+          <div>
+            {Setting4.map((item, index) => (
+              <ButtonSetting
+                key={index}
+                classNameBnt={clsx(
+                  "mt-0 rounded-none border-b",
+                  index === 0 && "rounded-t-md",
+                  index === Setting4.length - 1 && "rounded-b-md"
+                )}
+                IconLeft={item.IconLeft}
+                title={item.title}
+                classNameIcon={`bg-white ${item.bg} text-white`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <DrawerQRcode openQR={openQR} setOpenQR={setOpenQR} />
+    </>
+  );
+};
+
+export default SettingPage;
