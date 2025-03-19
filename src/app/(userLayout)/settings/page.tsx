@@ -9,12 +9,14 @@ import ButtonSetting from "./components/ButtonSetting";
 import clsx from "clsx";
 import { Setting1, Setting2, Setting3, Setting4 } from "./dataSeting";
 import useInView from "@/src/hooks/useInView";
-import DrawerQRcode from "./components/DrawerQRcode";
+import DrawerQRcode from "./components/ModalQRcode";
+import ModalEditProfile from "./components/ModalEditProfile";
 
 const SettingPage = () => {
   const ref1 = useRef<HTMLDivElement>(null);
   const isView = useInView(ref1);
   const [openQR, setOpenQR] = React.useState(false);
+  const [openEditProfile, setOpenEditProfile] = React.useState(false);
   return (
     <>
       <div className="absolute top-0 left-0 right-0 h-20 ">
@@ -24,11 +26,13 @@ const SettingPage = () => {
               <QrCode />
             </Button>
           }
-          bntRight={<Button>Edit</Button>}
+          bntRight={
+            <Button onClick={() => setOpenEditProfile(true)}>Edit</Button>
+          }
           title={!isView ? userInfo.firstName + " " + userInfo.lastName : ""}
         />
       </div>
-      <div className="bg-[#f4f4f4]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
+      <div className="bg-[#f4f4f4] dark:bg-[#1c1c1c]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
         <div
           ref={ref1}
           className="grid place-content-center place-items-center"
@@ -46,7 +50,7 @@ const SettingPage = () => {
           </p>
         </div>
         <div className="px-3 mt-7">
-          <Button className="bg-white w-full justify-baseline h-12">
+          <Button className="bg-white w-full justify-baseline h-12  dark:bg-[#121212]">
             <span className="p-2 ">
               <ImageUp />
             </span>
@@ -54,7 +58,7 @@ const SettingPage = () => {
           </Button>
 
           <ButtonSetting
-            classNameBnt="mb-4"
+            classNameBnt="mb-4  dark:bg-[#121212]"
             classNameIcon="bg-red-400 "
             IconLeft={
               <svg
@@ -78,7 +82,7 @@ const SettingPage = () => {
               <ButtonSetting
                 key={index}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b",
+                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
                   index === Setting1.length - 1 && "rounded-b-md"
                 )}
@@ -93,7 +97,7 @@ const SettingPage = () => {
               <ButtonSetting
                 key={index}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b",
+                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
                   index === Setting2.length - 1 && "rounded-b-md"
                 )}
@@ -108,7 +112,7 @@ const SettingPage = () => {
               <ButtonSetting
                 key={index}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b",
+                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
                   index === Setting3.length - 1 && "rounded-b-md"
                 )}
@@ -123,7 +127,7 @@ const SettingPage = () => {
               <ButtonSetting
                 key={index}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b",
+                  "mt-0 rounded-none border-b  dark:bg-[#121212]",
                   index === 0 && "rounded-t-md",
                   index === Setting4.length - 1 && "rounded-b-md"
                 )}
@@ -136,6 +140,10 @@ const SettingPage = () => {
         </div>
       </div>
       <DrawerQRcode openQR={openQR} setOpenQR={setOpenQR} />
+      <ModalEditProfile
+        openEditProfile={openEditProfile}
+        setOpenEditProfile={setOpenEditProfile}
+      />
     </>
   );
 };

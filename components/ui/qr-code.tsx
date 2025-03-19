@@ -8,14 +8,14 @@ import QRCode from "qrcode";
 export const QR_THEMES = {
   classic: {
     name: "Classic",
-    primaryColor: "#000000",
-    backgroundColor: "#ffffff",
+    primaryColor: "#121212",
+    backgroundColor: "#0088cc",
     cornerSquareColor: "#000000",
     cornerDotColor: "#000000",
   },
-  midnight: {
-    name: "Midnight",
-    primaryColor: "#ffffff",
+  redbrown: {
+    name: "Redbrown",
+    primaryColor: "#673831",
     backgroundColor: "#0f172a",
     cornerSquareColor: "#64748b",
     cornerDotColor: "#94a3b8",
@@ -105,8 +105,8 @@ export function QRCodeMe({
         const baseTheme = QR_THEMES[themeName] || QR_THEMES.classic;
         const {
           primaryColor = baseTheme.primaryColor,
-          backgroundColor = baseTheme.backgroundColor,
-          imageSize = 0.3,
+          // backgroundColor = baseTheme.backgroundColor,
+          imageSize = 0.2,
         } = customTheme;
 
         // Tạo QR code dưới dạng Data URL
@@ -115,7 +115,7 @@ export function QRCodeMe({
           margin: 2,
           color: {
             dark: primaryColor, // Màu của QR code
-            light: backgroundColor, // Màu nền
+            light: "#fff", // Màu nền
           },
           errorCorrectionLevel,
         });

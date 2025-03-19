@@ -1,27 +1,17 @@
-// "use client";
-// import * as React from "react";
-// import { useEffect, useState } from "react";
-// import { ThemeProvider as NextThemesProvider } from "next-themes";
-// export function ThemeProvider({
-//   children,
-//   ...props
-// }: React.ComponentProps<typeof NextThemesProvider>) {
-//   const [mounted, setMounted] = useState(false);
-
-//   useEffect(() => {
-//     setMounted(true);
-//   }, []);
-//   if (!mounted) {
-//     return (
-//       <div className="h-screen w-screen  flex justify-center items-center">
-//         123
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <NextThemesProvider {...props} defaultTheme="dark">
-//       {children}
-//     </NextThemesProvider>
-//   );
-// }
+"use client";
+import * as React from "react";
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+export function ThemeProvider({
+  children,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider>) {
+  return (
+    <NextThemesProvider
+      {...props}
+      defaultTheme="system"
+      disableTransitionOnChange
+    >
+      {children}
+    </NextThemesProvider>
+  );
+}

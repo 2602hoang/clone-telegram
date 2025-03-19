@@ -67,7 +67,7 @@ const ContactPage = () => {
           search={search}
           handleSearch={handleSearch}
         />
-        <div className="outline-b border-gray-400 p-2 bg-[#f4f4f4]">
+        <div className="outline-b border-gray-400 p-2 bg-[#f4f4f4] dark:bg-[#1c1c1c]">
           {!open && (
             <button
               onClick={() => setOpen(!open)}
@@ -78,7 +78,7 @@ const ContactPage = () => {
             </button>
           )}
         </div>
-        <div className="min-h-screen border-t px-3 py-2">
+        <div className="min-h-screen border-t  py-2">
           <Button className="font-normal hover:bg-accent py-6 w-full border-b justify-baseline">
             <UserRoundPlus />
             Invite Friends

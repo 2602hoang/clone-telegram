@@ -6,7 +6,7 @@ interface Config {
 }
 const HeaderApp = ({ bntLeft, title, bntRight }: Config) => {
   return (
-    <div className="flex justify-between items-center h-full px-3 bg-[#f4f4f4]">
+    <div className="flex justify-between items-center h-full px-3 bg-[#f4f4f4] dark:bg-[#1c1c1c]">
       <div>{bntLeft}</div>
       <div>{title}</div>
       <div>{bntRight} </div>

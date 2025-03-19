@@ -4,7 +4,7 @@
 @plugin "tailwindcss-motion";
 
 @plugin "tailwindcss-animate";
-@import "./antd/index.css";
+@import "./scrollbar/index.css";
 @import "./animation/index.css";
 
 :root {
