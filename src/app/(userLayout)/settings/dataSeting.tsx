@@ -1,5 +1,8 @@
+import { MonitorSmartphone } from "lucide-react";
+
 export const Setting1 = [
   {
+    id: 1,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -18,6 +21,7 @@ export const Setting1 = [
     bg: "bg-blue-400",
   },
   {
+    id: 2,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -36,6 +40,7 @@ export const Setting1 = [
     bg: "bg-green-400",
   },
   {
+    id: 3,
     IconLeft: (
       <svg
         viewBox="0 0 24 24"
@@ -57,6 +62,7 @@ export const Setting1 = [
     bg: "bg-yellow-400",
   },
   {
+    id: 4,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -73,6 +79,7 @@ export const Setting1 = [
 ];
 export const Setting2 = [
   {
+    id: 5,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -91,6 +98,7 @@ export const Setting2 = [
     bg: "bg-red-400",
   },
   {
+    id: 6,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -109,6 +117,7 @@ export const Setting2 = [
     bg: "bg-gray-400",
   },
   {
+    id: 7,
     title: "Data and Storage",
     IconLeft: (
       <svg
@@ -126,28 +135,13 @@ export const Setting2 = [
     bg: "bg-green-400",
   },
   {
+    id: 8,
     title: "Appearance",
-    IconLeft: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="size-7"
-      >
-        <rect width="7" height="18" x="3" y="3" rx="1" />
-        <rect width="7" height="7" x="14" y="3" rx="1" />
-        <rect width="7" height="7" x="14" y="14" rx="1" />
-      </svg>
-    ),
+    IconLeft: <MonitorSmartphone className="size-7 " />,
     bg: "bg-blue-300",
   },
   {
+    id: 9,
     title: "Power Saving",
     IconLeft: (
       <svg
@@ -170,6 +164,7 @@ export const Setting2 = [
     bg: "bg-yellow-400",
   },
   {
+    id: 10,
     title: "Language",
     IconLeft: (
       <svg
@@ -194,6 +189,7 @@ export const Setting2 = [
 ];
 export const Setting3 = [
   {
+    id: 11,
     title: "Telegram Premium",
     IconLeft: (
       <svg
@@ -214,6 +210,7 @@ export const Setting3 = [
     bg: "bg-purple-600",
   },
   {
+    id: 12,
     title: "My Starts",
     IconLeft: (
       <svg
@@ -234,6 +231,7 @@ export const Setting3 = [
     bg: "bg-orange-400",
   },
   {
+    id: 13,
     title: "Telegram Business",
     IconLeft: (
       <svg
@@ -258,6 +256,7 @@ export const Setting3 = [
     bg: "bg-purple-700",
   },
   {
+    id: 14,
     title: "Send a Gift",
     IconLeft: (
       <svg
@@ -274,6 +273,7 @@ export const Setting3 = [
 ];
 export const Setting4 = [
   {
+    id: 15,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -292,6 +292,7 @@ export const Setting4 = [
     bg: "bg-amber-400",
   },
   {
+    id: 16,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -310,6 +311,7 @@ export const Setting4 = [
     bg: "bg-cyan-400",
   },
   {
+    id: 17,
     IconLeft: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -327,5 +329,23 @@ export const Setting4 = [
     ),
     title: "Telegram Features",
     bg: "bg-yellow-400",
+  },
+];
+export const Setting5 = [
+  {
+    id: 21,
+    title: "Change Color",
+  },
+  {
+    id: 18,
+    title: "My Profile",
+  },
+  {
+    id: 19,
+    title: "Change Number",
+  },
+  {
+    id: 20,
+    title: "Change UserName ",
   },
 ];

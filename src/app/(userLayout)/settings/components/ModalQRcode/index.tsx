@@ -21,6 +21,28 @@ const DrawerQRcode = ({
 }) => {
   const [themePicker, setThemePicker] = React.useState("classic");
   const [testTheme, setTestTheme] = React.useState<boolean>(false);
+  const handleShareQRCode = async () => {
+    const qrCodeUrl = "https://profile-hoang.vercel.app/";
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "My QR Code",
+          text: "Check out my QR Code!",
+          url: qrCodeUrl,
+        });
+      } catch (error) {
+        console.error("Error sharing QR code:", error);
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(qrCodeUrl);
+        alert("QR Code URL copied to clipboard!");
+      } catch (error) {
+        console.error("Error copying QR code URL to clipboard:", error);
+      }
+    }
+  };
   return (
     <Sheet open={openQR} onOpenChange={setOpenQR}>
       <SheetTrigger asChild />
@@ -120,6 +142,7 @@ const DrawerQRcode = ({
                   }`,
                 }}
                 className="w-full  mt-4  h-16  text-xl outline-2 text-sky-400"
+                onClick={handleShareQRCode}
               >
                 Share QR Code
               </Button>

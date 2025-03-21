@@ -46,11 +46,11 @@ const SettingPage = () => {
           <h3>{userInfo.firstName + " " + userInfo.lastName}</h3>
           <p className="flex items-center font-thin  text-xs gap-2">
             <span>{userInfo.phone}</span>
-            <span>@{userInfo.username}</span>
+            <span>• @{userInfo.username}</span>
           </p>
         </div>
         <div className="px-3 mt-7">
-          <Button className="bg-white w-full justify-baseline h-12  dark:bg-[#121212]">
+          <Button className="bg-white w-full justify-baseline h-12  dark:bg-[#121212] dark:hover:bg-transparent">
             <span className="p-2 ">
               <ImageUp />
             </span>
@@ -74,12 +74,14 @@ const SettingPage = () => {
                 />
               </svg>
             }
-            title="Account"
+            title="My Profile"
             IconRight
+            link={"/settings/18"}
           />
           <div className="mb-4">
             {Setting1.map((item, index) => (
               <ButtonSetting
+                link={"/settings/" + item.id}
                 key={index}
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
@@ -96,6 +98,7 @@ const SettingPage = () => {
             {Setting2.map((item, index) => (
               <ButtonSetting
                 key={index}
+                link={"/settings/" + item.id}
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
@@ -111,6 +114,7 @@ const SettingPage = () => {
             {Setting3.map((item, index) => (
               <ButtonSetting
                 key={index}
+                link={"/settings/" + item.id}
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
@@ -126,6 +130,7 @@ const SettingPage = () => {
             {Setting4.map((item, index) => (
               <ButtonSetting
                 key={index}
+                link={"/settings/" + item.id}
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b  dark:bg-[#121212]",
                   index === 0 && "rounded-t-md",
