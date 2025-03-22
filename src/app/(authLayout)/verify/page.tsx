@@ -58,7 +58,7 @@ const VerifyPage = () => {
           href={"/login"}
           className={cn(
             "dark:hover:bg-transparent",
-            "inline-flex items-center justify-baseline gap-0 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[0px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+            "inline-flex items-center right-to-left justify-baseline gap-0 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[0px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
             "justify-baseline h-12  shadow-none hover:bg-transparent hover:cursor-pointer text-blue-500"
           )}
         >
@@ -68,12 +68,12 @@ const VerifyPage = () => {
       </div>
 
       <div className="grid mt-20 place-items-center place-content-center  ">
-        <MessageCircleMore className="size-28" />
-        <h1 className="font-bold text-3xl mt-4">Enter Code</h1>
-        <p className="font-normal mt-5 text-md  ">
+        <MessageCircleMore className="size-28 focus-in" />
+        <h1 className="font-bold text-3xl mt-4 focus-in">Enter Code</h1>
+        <p className="font-normal mt-5 text-md focus-in ">
           We&lsquo;ve sent an SMS with an activation code to
         </p>
-        <p className="font-normal mt-0 text-md">your phone .....</p>
+        <p className="font-normal mt-0 text-md focus-in">your phone .....</p>
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
@@ -83,7 +83,7 @@ const VerifyPage = () => {
               control={form.control}
               name="otp"
               render={({ field }) => (
-                <FormItem className="grid place-items-center place-content-center  ">
+                <FormItem className="grid place-items-center place-content-center top-to-bot ">
                   <FormLabel />
 
                   <FormControl>
@@ -105,7 +105,11 @@ const VerifyPage = () => {
                 </FormItem>
               )}
             />
-            {form.formState.isValid && <Button type="submit">Submit</Button>}
+            {form.formState.isValid && (
+              <Button type="submit" className="bot-to-top">
+                Submit
+              </Button>
+            )}
           </form>
         </Form>
       </div>

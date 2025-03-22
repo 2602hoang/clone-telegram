@@ -33,7 +33,7 @@ const Home = () => {
               width={50}
               height={50}
               alt="Telegram"
-              className="!size-20"
+              className="!size-20 roll-l-t-r"
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
@@ -51,7 +51,7 @@ const Home = () => {
               width={50}
               height={50}
               alt="Telegram"
-              className="!size-20"
+              className="!size-20 roll-l-t-r"
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
@@ -137,7 +137,7 @@ const Home = () => {
           </SwiperSlide>
         </Swiper>
       </div>
-      <div className=" mt-[230px]">
+      <div className=" mt-[230px] bot-to-top">
         <Button
           className={cn(
             "bg-blue-500 text-white w-full h-12 ",

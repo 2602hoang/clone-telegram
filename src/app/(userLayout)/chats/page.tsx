@@ -1,17 +1,16 @@
 "use client";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import HeaderApp from "@/src/components/header";
 import { CircleFadingPlus, SquarePen } from "lucide-react";
-import { useTheme } from "next-themes";
 import React from "react";
 
 const ChatPage = () => {
-  const { theme, setTheme } = useTheme();
+  // const { theme, setTheme } = useTheme();
 
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
-  console.log(theme);
+  // const toggleTheme = () => {
+  //   setTheme(theme === "dark" ? "light" : "dark");
+  // };
 
   return (
     <>
@@ -32,10 +31,14 @@ const ChatPage = () => {
         />
       </div>
       <div className="h-[calc(100vh-160px)] overflow-y-auto">
-        <Button onClick={toggleTheme}>dark</Button>
-
-        <div className="h-screen dark:bg-slate-800">chat</div>
-        <div className="h-screen">chat</div>
+        <div className="flex px-1">
+          <div>
+            <Avatar className="size-14">
+              <AvatarImage />
+              <AvatarFallback>F</AvatarFallback>
+            </Avatar>
+          </div>
+        </div>
       </div>
     </>
   );

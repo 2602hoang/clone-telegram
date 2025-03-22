@@ -9,6 +9,7 @@ export interface MyInfo {
   phone: string;
   email?: string;
   location?: string;
+  isOnline?: boolean;
 }
 
 export const userInfo: MyInfo = {
@@ -23,4 +24,5 @@ export const userInfo: MyInfo = {
   phone: "123-456-7890",
   email: "",
   location: "Viet Nam",
+  isOnline: true,
 };

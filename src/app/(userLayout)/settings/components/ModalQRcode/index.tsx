@@ -7,7 +7,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import React from "react";
-import { userInfo } from "../../data";
+import { userInfo } from "../../data/data";
 import { CircleX, MoonStar, QrCode, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import clsx from "clsx";

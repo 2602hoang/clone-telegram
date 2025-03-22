@@ -2,6 +2,7 @@
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
@@ -18,8 +19,9 @@ const LayoutDetail = ({
     <Sheet open={open}>
       <SheetTrigger asChild />
       <SheetContent side={"right"} className="w-full h-full p-0">
-        <SheetTitle />
         {children}
+        <SheetTitle />
+        <SheetDescription />
       </SheetContent>
     </Sheet>
   );

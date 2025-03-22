@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import HeaderApp from "@/src/components/header";
 import { ImageUp, QrCode } from "lucide-react";
 import React, { useRef } from "react";
-import { userInfo } from "./data";
+import { userInfo } from "./data/data";
 import ButtonSetting from "./components/ButtonSetting";
 import clsx from "clsx";
-import { Setting1, Setting2, Setting3, Setting4 } from "./dataSeting";
+
 import useInView from "@/src/hooks/useInView";
 import DrawerQRcode from "./components/ModalQRcode";
 import ModalEditProfile from "./components/ModalEditProfile";
+import { Setting1, Setting2, Setting3, Setting4 } from "./data/dataSeting";
 
 const SettingPage = () => {
   const ref1 = useRef<HTMLDivElement>(null);
@@ -35,7 +36,7 @@ const SettingPage = () => {
       <div className="bg-[#f4f4f4] dark:bg-[#1c1c1c]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
         <div
           ref={ref1}
-          className="grid place-content-center place-items-center"
+          className="grid place-content-center place-items-center focus-in"
         >
           <Avatar className="size-28">
             <AvatarImage src={userInfo.avatar} />
@@ -50,7 +51,7 @@ const SettingPage = () => {
           </p>
         </div>
         <div className="px-3 mt-7">
-          <Button className="bg-white w-full justify-baseline h-12  dark:bg-[#121212] dark:hover:bg-transparent">
+          <Button className="bg-white left-to-right w-full justify-baseline h-12  dark:bg-[#121212] dark:hover:bg-transparent">
             <span className="p-2 ">
               <ImageUp />
             </span>
@@ -58,7 +59,7 @@ const SettingPage = () => {
           </Button>
 
           <ButtonSetting
-            classNameBnt="mb-4  dark:bg-[#121212]"
+            classNameBnt="mb-4  dark:bg-[#121212] right-to-left"
             classNameIcon="bg-red-400 "
             IconLeft={
               <svg
@@ -86,7 +87,8 @@ const SettingPage = () => {
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
-                  index === Setting1.length - 1 && "rounded-b-md"
+                  index === Setting1.length - 1 && "rounded-b-md",
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -102,7 +104,8 @@ const SettingPage = () => {
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
-                  index === Setting2.length - 1 && "rounded-b-md"
+                  index === Setting2.length - 1 && "rounded-b-md",
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -118,7 +121,8 @@ const SettingPage = () => {
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b dark:bg-[#121212] ",
                   index === 0 && "rounded-t-md",
-                  index === Setting3.length - 1 && "rounded-b-md"
+                  index === Setting3.length - 1 && "rounded-b-md",
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -134,7 +138,8 @@ const SettingPage = () => {
                 classNameBnt={clsx(
                   "mt-0 rounded-none border-b  dark:bg-[#121212]",
                   index === 0 && "rounded-t-md",
-                  index === Setting4.length - 1 && "rounded-b-md"
+                  index === Setting4.length - 1 && "rounded-b-md",
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}

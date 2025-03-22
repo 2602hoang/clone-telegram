@@ -8,7 +8,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import React, { useState } from "react";
-import { userInfo } from "../../data";
+import { userInfo } from "../../data/data";
 import { Form, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
@@ -47,7 +47,7 @@ const ModalEditProfile = ({
             </Button>
           </div>
           <div className="pt-20 overflow-y-auto">
-            <div className=" grid place-content-center place-items-center">
+            <div className=" grid place-content-center place-items-center focus-in">
               <Avatar className="size-28">
                 <AvatarImage src={userInfo.avatar} />
                 <AvatarFallback className="bg-white uppercase text-primary-foreground">
@@ -64,12 +64,12 @@ const ModalEditProfile = ({
                     control={form.control}
                     name="firstName"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="left-to-right">
                         <FormLabel />
                         <Input
                           {...field}
                           placeholder="First Name"
-                          className="w-full dark:bg-[#121212] rounded-none rounded-t-lg"
+                          className="w-full dark:bg-[#121212]  rounded-none rounded-t-lg"
                           type="text"
                           value={userInfo.firstName}
                           clear
@@ -81,11 +81,11 @@ const ModalEditProfile = ({
                     control={form.control}
                     name="lastName"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="right-to-left">
                         <Input
                           {...field}
                           placeholder="Last Name"
-                          className="w-full dark:bg-[#121212] rounded-none rounded-b-lg"
+                          className="w-full dark:bg-[#121212]  rounded-none rounded-b-lg"
                           type="text"
                           value={userInfo.firstName}
                           clear
@@ -102,7 +102,7 @@ const ModalEditProfile = ({
                     control={form.control}
                     name="bio"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="left-to-right">
                         <Input
                           {...field}
                           placeholder="Bio"
@@ -125,7 +125,7 @@ const ModalEditProfile = ({
                     control={form.control}
                     name="dateOfBirth"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="right-to-left">
                         <Input
                           {...field}
                           placeholder="Date of Birth"
@@ -145,7 +145,7 @@ const ModalEditProfile = ({
               </form>
             </Form>
             <div className="px-4 ">
-              <div className="  border rounded-lg ">
+              <div className="  border rounded-lg bot-to-top">
                 <ButtonSetting
                   classNameBnt=" dark:bg-[#121212] mt-0  px-3 "
                   classNameTitle="ml-0"
@@ -178,19 +178,19 @@ const ModalEditProfile = ({
               </div>
             </div>
             <div className="px-4 mt-4 mb-8">
-              <Button className="bg-white border w-full rounded-lg dark:bg-[#121212] hover:bg-transparent">
+              <Button className="bg-white border bot-to-top w-full rounded-lg dark:bg-[#121212] hover:bg-transparent">
                 Add Another Account
               </Button>
-              <p className="font-normal text-xs text-zinc-600 mt-2 pl-4 text-center">
+              <p className="font-normal focus-in text-xs text-zinc-600 mt-2 pl-4 text-center">
                 You can cennect multiple accounts with diffenrent phone numbers
               </p>
             </div>
-            <div className="px-4 ">
+            <div className="px-4 focus-in">
               <Button
                 onClick={() => {
                   setOpenLogout(true);
                 }}
-                className="bg-white border w-full text-red-500 rounded-lg hover:bg-transparent"
+                className="bg-white border  w-full text-red-500 rounded-lg hover:bg-transparent"
               >
                 Log Out
               </Button>

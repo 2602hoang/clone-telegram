@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { ChevronLeft } from "lucide-react";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { userInfo } from "../../data";
+import { userInfo } from "../../data/data";
 
 const ModalTranInfo = ({
   open,

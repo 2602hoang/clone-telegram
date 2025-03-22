@@ -3,7 +3,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar";
-import { userInfo } from "@/src/app/(userLayout)/settings/data";
+import { userInfo } from "@/src/app/(userLayout)/settings/data/data";
 import QRCode from "qrcode";
 export const QR_THEMES = {
   classic: {

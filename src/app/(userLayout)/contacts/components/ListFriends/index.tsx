@@ -17,8 +17,13 @@ const ListFriends = ({
       <div className="space-y-4">
         {sortType === "name"
           ? // Grouped view when sorting by name
-            Object.keys(groupedFriends).map((letter) => (
-              <div key={letter}>
+            Object.keys(groupedFriends).map((letter, index) => (
+              <div
+                key={letter}
+                className={`${
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                }`}
+              >
                 {/* <div className="h-screen" /> */}
                 <h2 className="text-lg font-medium bg-[#e5e5e4] sticky z-20 top-0 dark:bg-[#1c1c1c] pl-3 dark:text-white text-[#86858a]">
                   {letter}
@@ -50,10 +55,12 @@ const ListFriends = ({
                 ))}
               </div>
             ))
-          : sortedFriends.map((item) => (
+          : sortedFriends.map((item, index) => (
               <Button
                 key={item.id}
-                className="font-medium hover:bg-accent flex items-center border-b w-full py-6 dark:text-white text-black justify-baseline "
+                className={`${
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                } font-medium hover:bg-accent flex items-center border-b w-full py-6 dark:text-white text-black justify-baseline `}
               >
                 <Avatar>
                   <AvatarImage

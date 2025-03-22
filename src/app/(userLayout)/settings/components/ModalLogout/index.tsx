@@ -10,7 +10,6 @@ import HeaderApp from "@/src/components/header";
 import React from "react";
 import {
   ChevronRight,
-  ContactRound,
   KeyRound,
   MessageCircleMore,
   Trash2,
@@ -47,7 +46,21 @@ const ModalLogout = ({
       bg: "bg-green-500",
     },
     {
-      icon: <ContactRound className="size-7 text-white" />,
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28px"
+          height="28px"
+          viewBox="0 0 256 256"
+          className="size-7"
+        >
+          <rect width="256" height="256" fill="none" />
+          <path
+            fill="#fff"
+            d="m216.49 79.51l-56-56A12 12 0 0 0 152 20H56a20 20 0 0 0-20 20v176a20 20 0 0 0 20 20h144a20 20 0 0 0 20-20V88a12 12 0 0 0-3.51-8.49M196 212H60V44h87l49 49ZM88 112a12 12 0 0 0-12 12v60a12 12 0 0 0 12 12h80a12 12 0 0 0 12-12v-60a12 12 0 0 0-12-12Zm12 24h16v36h-16Zm56 36h-16v-36h16Z"
+          />
+        </svg>
+      ),
       title: "change Phone Number",
       decepticon: "Move your account, charts and media to a new number",
       bg: "bg-blue-500",
@@ -89,7 +102,9 @@ const ModalLogout = ({
             {dataLogout.map((item, index) => (
               <Button
                 key={index}
-                className="w-full bg-gra h-12  flex justify-between items-center hover:opacity-50"
+                className={`${
+                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                } w-full bg-gra h-12  flex justify-between items-center hover:opacity-50`}
               >
                 <p
                   className={clsx(
@@ -121,6 +136,7 @@ const ModalLogout = ({
             noti="You can use Telegram on all your devices at once and ues
                   serveral accounts in th same app"
             link="/"
+            className="!bg-white  !font-bold !h-10 !py-0"
           />
 
           <p className="mt-1  text-zinc-500 pl-3 mb-2 font-medium text-[10px]">

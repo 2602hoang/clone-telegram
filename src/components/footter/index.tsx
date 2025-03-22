@@ -22,7 +22,7 @@ const dataFootter = [
 const FootterApp = () => {
   const pathName = usePathname();
   return (
-    <div className="flex justify-between items-center h-full px-3 bg-[#f4f4f4] dark:bg-[#1c1c1c] ">
+    <div className="flex  justify-between items-center h-full px-3 bg-[#f4f4f4] dark:bg-[#1c1c1c] ">
       {dataFootter.map((item, index) => {
         return (
           <Link

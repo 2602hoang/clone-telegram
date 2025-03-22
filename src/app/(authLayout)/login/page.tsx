@@ -40,7 +40,7 @@ const Login = () => {
     }
   };
   return (
-    <div className="grid h-screen place-items-center">
+    <div className="grid h-screen place-items-center ">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
@@ -50,7 +50,7 @@ const Login = () => {
             control={form.control}
             name="phoneNumber"
             render={({ field }) => (
-              <FormItem className="flex flex-col text-center items-center justify-center">
+              <FormItem className="flex flex-col top-to-bot text-center items-center justify-center">
                 <div className="grid place-items-center place-content-center  ">
                   <Image
                     width={140}
@@ -85,7 +85,7 @@ const Login = () => {
             disabled={!form.formState.isValid}
             type="submit"
             className={cn(
-              `bg-blue-500 text-white w-full h-12 `,
+              `bg-blue-500 text-white w-full h-12 bot-to-top`,
               form.formState.isValid &&
                 `animate-bg-shine border-[1px] rounded-lg shadow bg-[length:200%_100%] tracking-wide duration-[2200ms]`,
               form.formState.isValid &&

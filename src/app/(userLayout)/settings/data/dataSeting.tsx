@@ -1,4 +1,5 @@
 import { MonitorSmartphone } from "lucide-react";
+import { userInfo } from "../data/data";
 
 export const Setting1 = [
   {
@@ -338,7 +339,7 @@ export const Setting5 = [
   },
   {
     id: 18,
-    title: "My Profile",
+    title: `${userInfo.firstName + " " + userInfo.lastName}`,
   },
   {
     id: 19,

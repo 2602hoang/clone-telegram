@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   handleOK?: () => void;
   handleCancel?: () => void;
   link?: string;
+  className?: string;
 }
 const Question = ({
   title,
@@ -23,13 +25,19 @@ const Question = ({
   noti,
   handleOK,
   handleCancel,
+  className,
   link,
 }: Props) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <div className=" border-2 rounded-lg space-y-3 cursor-pointer py-2  bg-white dark:bg-black mt-4">
-          <Button className="text-red-400">{title}</Button>
+        <div
+          className={cn(
+            " border-2 focus-in rounded-lg space-y-3 cursor-pointer py-2  bg-white dark:bg-black mt-4",
+            className
+          )}
+        >
+          <Button className="text-red-400 ">{title}</Button>
         </div>
       </DialogTrigger>
       <DialogContent className="text-center">
