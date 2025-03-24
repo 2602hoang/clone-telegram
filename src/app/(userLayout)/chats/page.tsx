@@ -1,47 +1,44 @@
-"use client";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import HeaderApp from "@/src/components/header";
-import { CircleFadingPlus, SquarePen } from "lucide-react";
-import React from "react";
+import { Button } from '@/components/ui/button';
+import HeaderApp from '@/src/components/header';
+import { CircleFadingPlus, SquarePen } from 'lucide-react';
+import React from 'react';
+import { chats } from './data/dataChats';
+import FootterApp from '@/src/components/footter';
+import ChatItem from './[id]/component/chat-item';
 
-const ChatPage = () => {
-  // const { theme, setTheme } = useTheme();
-
-  // const toggleTheme = () => {
-  //   setTheme(theme === "dark" ? "light" : "dark");
-  // };
-
-  return (
-    <>
-      <div className="absolute top-0 left-0 right-0 h-20 ">
-        <HeaderApp
-          title="Chats"
-          bntLeft={<Button variant={"text"}>Edit</Button>}
-          bntRight={
-            <div>
-              <Button>
-                <CircleFadingPlus />
-              </Button>
-              <Button>
-                <SquarePen />
-              </Button>
-            </div>
-          }
-        />
-      </div>
-      <div className="h-[calc(100vh-160px)] overflow-y-auto">
-        <div className="flex px-1">
+const ChatPage = () => (
+  <>
+    <div className="absolute top-0 left-0 right-0 h-20 ">
+      <HeaderApp
+        title="Chats"
+        bntLeft={<Button variant={'text'}>Edit</Button>}
+        bntRight={
           <div>
-            <Avatar className="size-14">
-              <AvatarImage />
-              <AvatarFallback>F</AvatarFallback>
-            </Avatar>
+            <Button>
+              <CircleFadingPlus />
+            </Button>
+            <Button>
+              <SquarePen />
+            </Button>
           </div>
-        </div>
-      </div>
-    </>
-  );
-};
+        }
+      />
+    </div>
+    <div className="h-[calc(100vh-160px)] overflow-y-auto space-y-1">
+      {chats
+        .sort(
+          (a, b) =>
+            new Date(b.messages[b.messages.length - 1].createdAt).getTime() -
+            new Date(a.messages[a.messages.length - 1].createdAt).getTime()
+        )
+        .map((chat, index) => (
+          <ChatItem key={chat.id} chat={chat} index={index} />
+        ))}
+    </div>
+    <div className="absolute bottom-0 left-0 right-0 h-14 ">
+      <FootterApp />
+    </div>
+  </>
+);
 
 export default ChatPage;

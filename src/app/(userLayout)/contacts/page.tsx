@@ -1,17 +1,18 @@
-"use client";
-import { Button } from "@/components/ui/button";
-import { Check, Plus, Search, UserRoundPlus } from "lucide-react";
-import React, { useState } from "react";
-import HeaderApp from "@/src/components/header";
+'use client';
+import { Button } from '@/components/ui/button';
+import { Check, Plus, Search, UserRoundPlus } from 'lucide-react';
+import React, { useState } from 'react';
+import HeaderApp from '@/src/components/header';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import ListFriends from "./components/ListFriends";
-import { useLogicContact } from "./useLogic";
-import ModalSearch from "./components/ModalSearch";
-import ModalAddContact from "./components/ModalAddContact";
+} from '@/components/ui/dropdown-menu';
+import ListFriends from './components/ListFriends';
+import { useLogicContact } from './useLogic';
+import ModalSearch from './components/ModalSearch';
+import ModalAddContact from './components/ModalAddContact';
+import FootterApp from '@/src/components/footter';
 
 const ContactPage = () => {
   const {
@@ -38,16 +39,16 @@ const ContactPage = () => {
               <DropdownMenuContent className="ml-10 ">
                 <div className="pl-2 space-y-3 flex flex-col items-start w-full">
                   <button
-                    onClick={() => setSortType("time")}
+                    onClick={() => setSortType('time')}
                     className="w-full min-w-[130px] flex gap-2"
                   >
-                    By Last Seen {sortType === "time" && <Check />}
+                    By Last Seen {sortType === 'time' && <Check />}
                   </button>
                   <button
-                    onClick={() => setSortType("name")}
+                    onClick={() => setSortType('name')}
                     className="w-full min-w-[130px] flex gap-2"
                   >
-                    by Name{sortType === "name" && <Check />}
+                    by Name{sortType === 'name' && <Check />}
                   </button>
                 </div>
               </DropdownMenuContent>
@@ -89,6 +90,9 @@ const ContactPage = () => {
             sortedFriends={sortedFriends}
           />
         </div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 h-14 ">
+        <FootterApp />
       </div>
       <ModalAddContact open1={open1} setOpen1={setOpen1} />
     </>

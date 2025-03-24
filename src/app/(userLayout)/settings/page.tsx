@@ -1,23 +1,30 @@
-"use client";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import HeaderApp from "@/src/components/header";
-import { ImageUp, QrCode } from "lucide-react";
-import React, { useRef } from "react";
-import { userInfo } from "./data/data";
-import ButtonSetting from "./components/ButtonSetting";
-import clsx from "clsx";
+'use client';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import HeaderApp from '@/src/components/header';
+import { ImageUp, MoonStar, QrCode, Sun } from 'lucide-react';
+import React, { useRef } from 'react';
+import { userInfo } from './data/data';
+import ButtonSetting from './components/ButtonSetting';
+import clsx from 'clsx';
 
-import useInView from "@/src/hooks/useInView";
-import DrawerQRcode from "./components/ModalQRcode";
-import ModalEditProfile from "./components/ModalEditProfile";
-import { Setting1, Setting2, Setting3, Setting4 } from "./data/dataSeting";
+import useInView from '@/src/hooks/useInView';
+import DrawerQRcode from './components/ModalQRcode';
+import ModalEditProfile from './components/ModalEditProfile';
+import { Setting1, Setting2, Setting3, Setting4 } from './data/dataSeting';
+import { useTheme } from 'next-themes';
+import FootterApp from '@/src/components/footter';
 
 const SettingPage = () => {
   const ref1 = useRef<HTMLDivElement>(null);
   const isView = useInView(ref1);
   const [openQR, setOpenQR] = React.useState(false);
   const [openEditProfile, setOpenEditProfile] = React.useState(false);
+  const { theme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
   return (
     <>
       <div className="absolute top-0 left-0 right-0 h-20 ">
@@ -30,7 +37,7 @@ const SettingPage = () => {
           bntRight={
             <Button onClick={() => setOpenEditProfile(true)}>Edit</Button>
           }
-          title={!isView ? userInfo.firstName + " " + userInfo.lastName : ""}
+          title={!isView ? userInfo.firstName + ' ' + userInfo.lastName : ''}
         />
       </div>
       <div className="bg-[#f4f4f4] dark:bg-[#1c1c1c]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
@@ -44,11 +51,18 @@ const SettingPage = () => {
               {userInfo.firstName.slice(0, 1) + userInfo.lastName.slice(0, 1)}
             </AvatarFallback>
           </Avatar>
-          <h3>{userInfo.firstName + " " + userInfo.lastName}</h3>
+          <h3>{userInfo.firstName + ' ' + userInfo.lastName}</h3>
           <p className="flex items-center font-thin  text-xs gap-2">
             <span>{userInfo.phone}</span>
             <span>• @{userInfo.username}</span>
           </p>
+          <Button onClick={toggleTheme} className="mt-3">
+            {theme === 'dark' ? (
+              <MoonStar className="-rotate-90 size-7 text-white" />
+            ) : (
+              <Sun className="size-7 text-black" />
+            )}
+          </Button>
         </div>
         <div className="px-3 mt-7">
           <Button className="bg-white left-to-right w-full justify-baseline h-12  dark:bg-[#121212] dark:hover:bg-transparent">
@@ -77,18 +91,18 @@ const SettingPage = () => {
             }
             title="My Profile"
             IconRight
-            link={"/settings/18"}
+            link={'/settings/18'}
           />
           <div className="mb-4">
             {Setting1.map((item, index) => (
               <ButtonSetting
-                link={"/settings/" + item.id}
+                link={'/settings/' + item.id}
                 key={index}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
-                  index === 0 && "rounded-t-md",
-                  index === Setting1.length - 1 && "rounded-b-md",
-                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                  'mt-0 rounded-none border-b dark:bg-[#121212] ',
+                  index === 0 && 'rounded-t-md',
+                  index === Setting1.length - 1 && 'rounded-b-md',
+                  index % 2 === 0 ? 'left-to-right' : 'right-to-left'
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -100,12 +114,12 @@ const SettingPage = () => {
             {Setting2.map((item, index) => (
               <ButtonSetting
                 key={index}
-                link={"/settings/" + item.id}
+                link={'/settings/' + item.id}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
-                  index === 0 && "rounded-t-md",
-                  index === Setting2.length - 1 && "rounded-b-md",
-                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                  'mt-0 rounded-none border-b dark:bg-[#121212] ',
+                  index === 0 && 'rounded-t-md',
+                  index === Setting2.length - 1 && 'rounded-b-md',
+                  index % 2 === 0 ? 'left-to-right' : 'right-to-left'
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -117,12 +131,12 @@ const SettingPage = () => {
             {Setting3.map((item, index) => (
               <ButtonSetting
                 key={index}
-                link={"/settings/" + item.id}
+                link={'/settings/' + item.id}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b dark:bg-[#121212] ",
-                  index === 0 && "rounded-t-md",
-                  index === Setting3.length - 1 && "rounded-b-md",
-                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                  'mt-0 rounded-none border-b dark:bg-[#121212] ',
+                  index === 0 && 'rounded-t-md',
+                  index === Setting3.length - 1 && 'rounded-b-md',
+                  index % 2 === 0 ? 'left-to-right' : 'right-to-left'
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -134,12 +148,12 @@ const SettingPage = () => {
             {Setting4.map((item, index) => (
               <ButtonSetting
                 key={index}
-                link={"/settings/" + item.id}
+                link={'/settings/' + item.id}
                 classNameBnt={clsx(
-                  "mt-0 rounded-none border-b  dark:bg-[#121212]",
-                  index === 0 && "rounded-t-md",
-                  index === Setting4.length - 1 && "rounded-b-md",
-                  index % 2 === 0 ? "left-to-right" : "right-to-left"
+                  'mt-0 rounded-none border-b  dark:bg-[#121212]',
+                  index === 0 && 'rounded-t-md',
+                  index === Setting4.length - 1 && 'rounded-b-md',
+                  index % 2 === 0 ? 'left-to-right' : 'right-to-left'
                 )}
                 IconLeft={item.IconLeft}
                 title={item.title}
@@ -148,6 +162,9 @@ const SettingPage = () => {
             ))}
           </div>
         </div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 h-14 ">
+        <FootterApp />
       </div>
       <DrawerQRcode openQR={openQR} setOpenQR={setOpenQR} />
       <ModalEditProfile
