@@ -1,20 +1,20 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import React, { useState } from "react";
-import { userInfo } from "../../data/data";
-import { Form, FormField, FormItem, FormLabel } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
-import { Input } from "@/components/ui/input";
-import ButtonSetting from "../ButtonSetting";
-import ModalTranInfo from "../ModalTranInfo";
-import ModalLogout from "../ModalLogout";
+} from '@/components/ui/sheet';
+import React, { useState } from 'react';
+import { userInfo } from '../../data/data';
+import { Form, FormField, FormItem, FormLabel } from '@/components/ui/form';
+import { useForm } from 'react-hook-form';
+import { Input } from '@/components/ui/input';
+import ButtonSetting from '../ButtonSetting';
+import ModalTranInfo from '../ModalTranInfo';
+import ModalLogout from '../ModalLogout';
 
 const ModalEditProfile = ({
   openEditProfile,
@@ -27,17 +27,17 @@ const ModalEditProfile = ({
 
   const [open, setOpen] = useState<boolean | null>(null);
   const [openLogout, setOpenLogout] = useState<boolean | null>(null);
-  const [title, setTitle] = useState<"phone" | "Username" | "color">("phone");
+  const [title, setTitle] = useState<'phone' | 'Username' | 'color'>('phone');
   return (
     <>
       <Sheet open={openEditProfile} onOpenChange={setOpenEditProfile}>
         <SheetTrigger asChild />
         <SheetContent
-          side={"right"}
-          className="w-full h-full p-0 flex flex-col"
+          side={'right'}
+          className="w-full h-full p-0 flex flex-col overflow-x-hidden"
         >
           <SheetTitle />
-          <div className="absolute top-0 left-0 right-0 h-20 w-full flex justify-between">
+          <div className="absolute top-0 left-0 right-0 h-14 w-full items-center flex justify-between border-b bg-[#fff] z-20 ">
             <Button onClick={() => setOpenEditProfile(false)}>Cancel</Button>
             <Button
               className="font-black"
@@ -46,7 +46,7 @@ const ModalEditProfile = ({
               Done
             </Button>
           </div>
-          <div className="pt-20 overflow-y-auto">
+          <div className="pt-20 overflow-y-auto overflow-x-hidden">
             <div className=" grid place-content-center place-items-center focus-in">
               <Avatar className="size-28">
                 <AvatarImage src={userInfo.avatar} />
@@ -153,17 +153,17 @@ const ModalEditProfile = ({
                   valueDetail={userInfo.phone}
                   handle={() => {
                     setOpen(true);
-                    setTitle("phone");
+                    setTitle('phone');
                   }}
                 />
                 <ButtonSetting
                   classNameBnt="  dark:bg-[#121212] mt-0 border-t border-b rounded-none"
                   title="Username"
                   classNameTitle="ml-0"
-                  valueDetail={"@" + userInfo.username}
+                  valueDetail={'@' + userInfo.username}
                   handle={() => {
                     setOpen(true);
-                    setTitle("Username");
+                    setTitle('Username');
                   }}
                 />
                 <ButtonSetting
@@ -172,7 +172,7 @@ const ModalEditProfile = ({
                   classNameTitle="ml-0"
                   handle={() => {
                     setOpen(true);
-                    setTitle("color");
+                    setTitle('color');
                   }}
                 />
               </div>

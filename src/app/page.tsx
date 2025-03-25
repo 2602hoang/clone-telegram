@@ -1,17 +1,17 @@
-"use client";
-import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-cube";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import Link from "next/link";
+'use client';
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/effect-cube';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import Image from 'next/image';
+import Link from 'next/link';
 const Home = () => {
   return (
-    <div className="flex flex-col justify-between h-full px-3">
+    <div className=" px-3 flex flex-col justify-between h-[100dvh]">
       <div className="flex mb-auto flex-col mt-20  justify-between h-96 items-center">
         <Swiper
           spaceBetween={50}
@@ -37,11 +37,11 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
@@ -55,11 +55,11 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
@@ -73,11 +73,11 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
@@ -91,11 +91,11 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
@@ -109,11 +109,11 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
@@ -127,22 +127,22 @@ const Home = () => {
             />
             <h2 className="text-2xl font-bold mt-7 mb-3">Telegram</h2>
             <p className="text-sx font-normal">
-              The world&#39;s <span className="font-bold">fastest</span>{" "}
+              The world&#39;s <span className="font-bold">fastest</span>{' '}
               messaging app.
             </p>
             <p className="text-sx font-normal">
-              It is <span className="font-bold">free</span> and{" "}
+              It is <span className="font-bold">free</span> and{' '}
               <span className="font-bold">Secure</span>
             </p>
           </SwiperSlide>
         </Swiper>
       </div>
-      <div className=" mt-[230px] bot-to-top">
+      <div className=" bot-to-top">
         <Button
           className={cn(
-            "bg-blue-500 text-white w-full h-12 ",
-            "animate-bg-shine border-[1px] rounded-lg shadow bg-[length:200%_100%] tracking-wide duration-[2200ms]",
-            "bg-[linear-gradient(110deg,#3B82F6,45%,#93C5FD,55%,#3B82F6)]  border-blue-300"
+            'bg-blue-500 text-white w-full h-12 ',
+            'animate-bg-shine border-[1px] rounded-lg shadow bg-[length:200%_100%] tracking-wide duration-[2200ms]',
+            'bg-[linear-gradient(110deg,#3B82F6,45%,#93C5FD,55%,#3B82F6)]  border-blue-300'
           )}
         >
           <Link href="/login">Start Messaging</Link>

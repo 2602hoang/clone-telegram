@@ -24,7 +24,7 @@ const ChatPage = () => (
         }
       />
     </div>
-    <div className="h-[calc(100vh-160px)] overflow-y-auto space-y-1">
+    <div className="h-[calc(100dvh-136px)] overflow-y-auto space-y-1">
       {chats
         .sort(
           (a, b) =>
