@@ -25,7 +25,7 @@ const ChatItem = ({ chat, index }: { chat: Chat; index: number }) => {
       href={`/chats/${chat.id}`}
       key={chat.id}
       className={clsx(
-        'flex px-2 gap-2 hover:opacity-50 hover:cursor-pointer',
+        'flex px-2 gap-2 hover:opacity-50 hover:cursor-pointer ',
         index % 2 === 0 ? 'left-to-right' : 'right-to-left'
       )}
     >

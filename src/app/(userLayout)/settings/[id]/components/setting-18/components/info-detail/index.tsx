@@ -1,13 +1,13 @@
-import { Button } from "@/components/ui/button";
-import CopyableText from "@/components/ui/button-coppy";
+import { Button } from '@/components/ui/button';
+import CopyableText from '@/components/ui/button-coppy';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { userInfo } from "@/src/app/(userLayout)/settings/data/data";
-import { SquarePen } from "lucide-react";
-import React from "react";
+} from '@/components/ui/popover';
+import { userInfo } from '@/src/app/(userLayout)/settings/data/data';
+import { SquarePen } from 'lucide-react';
+import React from 'react';
 
 const InfoDetail = ({ handleOpenModal }: { handleOpenModal: () => void }) => {
   return (

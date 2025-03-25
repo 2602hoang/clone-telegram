@@ -41,7 +41,7 @@ const Login = () => {
   };
 
   return (
-    <div className="size-full flex overflow-hidden">
+    <div className="size-full flex justify-center">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
