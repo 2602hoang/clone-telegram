@@ -61,7 +61,7 @@ const ContactPage = () => {
           }
         />
       </div>
-      <div className="border-b focus-in border-gray-400 h-[calc(100dvh-136px)] overflow-y-auto">
+      <div className="border-b focus-in border-gray-400 h-[calc(100dvh-136px)] overflow-x-hidden overflow-y-auto">
         <ModalSearch
           open={open}
           setOpen={setOpen}

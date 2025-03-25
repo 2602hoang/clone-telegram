@@ -37,7 +37,7 @@ const ModalEditProfile = ({
           className="w-full h-full p-0 flex flex-col overflow-x-hidden"
         >
           <SheetTitle />
-          <div className="absolute top-0 left-0 right-0 h-14 w-full items-center flex justify-between border-b bg-[#fff] z-20 ">
+          <div className="absolute top-0 left-0 right-0 h-14 w-full items-center flex justify-between border-b bg-[#fff] dark:bg-black z-20 ">
             <Button onClick={() => setOpenEditProfile(false)}>Cancel</Button>
             <Button
               className="font-black"

@@ -25,9 +25,9 @@ const ChatBox = ({ chat }: { chat: Chat }) => {
             ref={index === chat.messages.length - 1 ? messageEndRef : null}
             className={`flex  ${
               isSender
-                ? 'justify-end max-w-2/3 ml-auto'
+                ? 'justify-end max-w-2/3 ml-auto '
                 : 'justify-start max-w-2/3'
-            } mb-5`}
+            } mb-5 overflow-x-hidden w-full`}
           >
             {!isSender && (
               <Avatar className="size-10 rounded-full border">
