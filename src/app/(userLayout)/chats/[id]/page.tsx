@@ -35,7 +35,7 @@ const DetailChat = async ({ params }: { params: Params }) => {
               bntRight={<ModalDetailChat chat={chat as Chat} />}
             />
           </div>
-          <div className="py-3 px-2 h-[calc(100vh-144px)] overflow-y-auto">
+          <div className="py-3 px-2 h-[calc(100dvh-144px)] overflow-y-auto">
             <ChatBox chat={chat as Chat} />
           </div>
           <div className="absolute bottom-0 h-16 left-0 right-0 min-h-fit pb-2 bg-[#f4f4f4]  dark:bg-[#1c1c1c]">

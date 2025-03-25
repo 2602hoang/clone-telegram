@@ -40,7 +40,7 @@ const SettingPage = () => {
           title={!isView ? userInfo.firstName + ' ' + userInfo.lastName : ''}
         />
       </div>
-      <div className="bg-[#f4f4f4] dark:bg-[#1c1c1c]  h-[calc(100vh-136px)] overflow-y-auto pb-3">
+      <div className="bg-[#f4f4f4] dark:bg-[#1c1c1c]  h-[calc(100dvh-136px)] overflow-y-auto overflow-x-hidden pb-3">
         <div
           ref={ref1}
           className="grid place-content-center place-items-center focus-in"

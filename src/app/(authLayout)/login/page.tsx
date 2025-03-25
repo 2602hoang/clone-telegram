@@ -1,5 +1,5 @@
-"use client";
-import { Button } from "@/components/ui/button";
+'use client';
+import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
@@ -8,22 +8,22 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { PhoneInput } from "@/components/ui/input-phone";
-import { cn } from "@/lib/utils";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { isValidPhoneNumber } from "react-phone-number-input";
-import Image from "next/image";
+} from '@/components/ui/form';
+import { PhoneInput } from '@/components/ui/input-phone';
+import { cn } from '@/lib/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { isValidPhoneNumber } from 'react-phone-number-input';
+import Image from 'next/image';
 const formSchema = z.object({
   phoneNumber: z
     .string()
     .min(1, {
-      message: "Phone number is required",
+      message: 'Phone number is required',
     })
     .refine((val) => isValidPhoneNumber(val), {
-      message: "Invalid phone number",
+      message: 'Invalid phone number',
     }),
 });
 const Login = () => {
@@ -34,13 +34,14 @@ const Login = () => {
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     try {
       console.log(values);
-      window.location.href = "/verify";
+      window.location.href = '/verify';
     } catch (error) {
-      console.error("Form submission error", error);
+      console.error('Form submission error', error);
     }
   };
+
   return (
-    <div className="grid h-screen place-items-center ">
+    <div className="size-full flex overflow-hidden">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
@@ -89,7 +90,7 @@ const Login = () => {
               form.formState.isValid &&
                 `animate-bg-shine border-[1px] rounded-lg shadow bg-[length:200%_100%] tracking-wide duration-[2200ms]`,
               form.formState.isValid &&
-                "bg-[linear-gradient(110deg,#3B82F6,45%,#93C5FD,55%,#3B82F6)]  border-blue-300"
+                'bg-[linear-gradient(110deg,#3B82F6,45%,#93C5FD,55%,#3B82F6)]  border-blue-300'
             )}
           >
             Continiue

@@ -4,6 +4,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetDescription,
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
@@ -162,6 +163,7 @@ const ModalDetailChat = ({ chat }: { chat: Chat }) => {
               </TabsContent>
             </Tabs>
           </div>
+          <SheetDescription />
         </SheetContent>
       </Sheet>
     </>

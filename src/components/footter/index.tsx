@@ -1,21 +1,21 @@
-"use client";
-import clsx from "clsx";
-import { CircleUserRound, Cog, MessagesSquare } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React from "react";
+'use client';
+import clsx from 'clsx';
+import { CircleUserRound, Cog, MessagesSquare } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import React from 'react';
 
 const dataFootter = [
   {
-    name: "Contacts",
+    name: 'Contacts',
     icon: <CircleUserRound />,
   },
   {
-    name: "Chats",
+    name: 'Chats',
     icon: <MessagesSquare />,
   },
   {
-    name: "Settings",
+    name: 'Settings',
     icon: <Cog />,
   },
 ];
@@ -32,20 +32,20 @@ const FootterApp = () => {
           >
             <span
               className={clsx(
-                "size-8  text-[#959595] flex justify-center ",
-                pathName.split("/")[1] === item.name.toLocaleLowerCase()
-                  ? "text-blue-500 "
-                  : "text-[#959595]"
+                'size-7  text-[#959595] flex justify-center ',
+                pathName.split('/')[1] === item.name.toLocaleLowerCase()
+                  ? 'text-blue-500 '
+                  : 'text-[#959595]'
               )}
             >
               {item.icon}
             </span>
             <span
               className={clsx(
-                "text-sm mx-auto",
-                pathName.split("/")[1] === item.name.toLocaleLowerCase()
-                  ? "text-blue-500 "
-                  : "text-[#959595]"
+                'text-sm mx-auto',
+                pathName.split('/')[1] === item.name.toLocaleLowerCase()
+                  ? 'text-blue-500 '
+                  : 'text-[#959595]'
               )}
             >
               {item.name}
